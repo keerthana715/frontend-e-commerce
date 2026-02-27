@@ -1,0 +1,507 @@
+/* 
+ * E-Commerce Website Styles
+ * This is a beginner-friendly CSS file with detailed comments
+ * to help understand each styling rule
+ */
+
+/* Import Google Font for nice typography */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Basic Reset - removes default browser margins and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main body styling */
+body {
+    font-family: 'Roboto', sans-serif;  /* Font family from Google Fonts */
+    line-height: 1.6;  /* Space between lines */
+    color: #333;  /* Dark gray text color */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  /* Purple gradient background */
+    min-height: 100vh;  /* Full viewport height */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Section Styling */
+header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);  /* Dark blue gradient */
+    color: #fff;  /* White text */
+    padding: 1.5rem;  /* Inner spacing */
+    text-align: center;  /* Center align text */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);  /* Shadow under header */
+    position: sticky;  /* Stays at top when scrolling */
+    top: 0;
+    z-index: 1000;
+}
+
+/* Header title styling */
+header h1 {
+    margin-bottom: 0.5rem;  /* Space below title */
+    font-size: 2.5rem;  /* Large font size */
+    font-weight: 700;  /* Bold font */
+}
+
+/* Navigation menu styling */
+nav {
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Navigation links styling */
+nav a {
+    color: #fff;  /* White text */
+    text-decoration: none;  /* Remove underline */
+    margin: 0.5rem 0.5rem;  /* Space around links */
+    padding: 0.75rem 1.5rem;  /* Inner spacing for buttons */
+    border-radius: 25px;  /* Rounded corners */
+    background-color: rgba(255,255,255,0.1);  /* Semi-transparent white background */
+    transition: all 0.3s ease;  /* Smooth transition effect */
+    font-weight: 500;
+}
+
+/* Navigation link hover effect */
+nav a:hover {
+    background-color: rgba(255,255,255,0.25);  /* More opaque on hover */
+    transform: translateY(-3px);  /* Slight upward movement */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);  /* Shadow on hover */
+}
+
+/* Main content area */
+main {
+    max-width: 1200px;  /* Maximum width */
+    margin: 2rem auto;  /* Center with auto margins */
+    padding: 2rem;  /* Inner padding */
+    background-color: #fff;  /* White background */
+    border-radius: 20px;  /* Rounded corners */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);  /* Shadow */
+    flex: 1;
+}
+
+/* Heading 2 styling */
+h2 {
+    color: #2c3e50;  /* Dark blue color */
+    font-size: 2.2rem;  /* Font size */
+    margin-bottom: 2rem;  /* Space below */
+    text-align: center;  /* Center align */
+    position: relative;  /* For pseudo-element positioning */
+    padding-bottom: 1rem;  /* Space at bottom */
+}
+
+/* Decorative underline for h2 */
+h2::after {
+    content: '';  /* Empty content for pseudo-element */
+    position: absolute;  /* Position relative to h2 */
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;  /* Width of underline */
+    height: 4px;  /* Height of underline */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  /* Purple gradient */
+    border-radius: 2px;  /* Rounded ends */
+}
+
+/* Form styling */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Label styling */
+label {
+    margin-top: 1rem;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Input field styling */
+input {
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    border: 2px solid #e1e8ed;  /* Light gray border */
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Input focus effect */
+input:focus {
+    outline: none;  /* Remove default outline */
+    border-color: #667eea;  /* Purple border on focus */
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);  /* Light purple shadow */
+}
+
+/* Button styling */
+button {
+    margin-top: 1.5rem;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Button hover effect */
+button:hover {
+    transform: translateY(-3px);  /* Move up slightly */
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Paragraph styling */
+p {
+    margin-top: 1rem;
+    text-align: center;
+    color: #666;
+}
+
+/* Link styling */
+a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Link hover effect */
+a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* Product grid - for about page */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Horizontal scrolling product grid - for product pages */
+.product-grid-horizontal {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    margin-top: 2rem;
+    overflow-x: auto;
+    padding: 1rem 0.5rem;
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar styling */
+.product-grid::-webkit-scrollbar {
+    height: 12px;
+}
+
+.product-grid::-webkit-scrollbar-track {
+    background: #f0f2f5;
+    border-radius: 6px;
+}
+
+.product-grid::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 6px;
+}
+
+/* Product card styling */
+.product-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: all 0.4s ease;
+    border: 1px solid #e1e8ed;
+    min-width: 280px;
+    flex-shrink: 0;
+}
+
+/* Product card hover effect */
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Product image styling */
+.product-card img {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    transition: transform 0.4s ease;
+}
+
+/* Product image hover */
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Product title */
+.product-card h3 {
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-size: 1.3rem;
+}
+
+/* Product price */
+.product-card p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #e74c3c;
+    margin-bottom: 1rem;
+}
+
+/* Add to cart button */
+.product-card button {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ffa726 100%);
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.product-card button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* Cart item styling */
+.cart-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+/* Cart item hover */
+.cart-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Cart item image */
+.cart-item img {
+    width: 110px;
+    height: 110px;
+    border-radius: 12px;
+    margin-right: 1.5rem;
+    object-fit: cover;
+}
+
+/* Cart item details */
+.cart-item div {
+    flex: 1;
+}
+
+/* Cart item title */
+.cart-item h3 {
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+/* Cart item price */
+.cart-item p {
+    font-weight: 700;
+    color: #e74c3c;
+    font-size: 1.3rem;
+}
+
+/* Remove from cart button */
+.cart-item button {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.cart-item button:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Report section wrapper */
+.report-wrapper {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+}
+
+/* Performance cards container */
+.performance-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Card styling for report page */
+.card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 2.5rem;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    transition: all 0.4s ease;
+}
+
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+/* Card title */
+.card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+/* Card number/value */
+.card p {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Table container */
+.table-container {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Table header */
+thead {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff;
+}
+
+/* Table cells */
+th, td {
+    padding: 1.2rem;
+    text-align: left;
+}
+
+/* Table row hover */
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+/* Alternate row background */
+tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+/* Table row hover effect */
+tbody tr:hover {
+    background: #667eea;
+    color: #fff;
+}
+
+/* Simple fade in animation */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Apply animation to elements */
+.product-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.cart-item {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+main {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Responsive design for mobile phones */
+@media (max-width: 768px) {
+    /* Adjust header for mobile */
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    /* Adjust main content for mobile */
+    main {
+        margin: 1rem;
+        padding: 1rem;
+    }
+    
+    /* Adjust navigation for mobile */
+    nav a {
+        margin: 0.3rem 0.3rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    /* Adjust product cards for mobile */
+    .product-card {
+        min-width: 240px;
+        padding: 1rem;
+    }
+    
+    .product-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .product-card p {
+        font-size: 1.2rem;
+    }
+    
+    /* Adjust cart items for mobile */
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cart-item img {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    /* Single column for cards on mobile */
+    .performance-cards {
+        grid-template-columns: 1fr;
+    }
+}
